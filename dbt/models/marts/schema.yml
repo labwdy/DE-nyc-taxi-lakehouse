@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: dim_payment_types
+    description: "Tabel dimensi referensi metode pembayaran"
+    columns:
+      - name: payment_type_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fct_trips
+    description: "Tabel fakta perjalanan taksi lengkap dengan durasi dan nama metode pembayaran"
+    columns:
+      - name: trip_id
+        data_tests:
+          - not_null
+          - unique
+      - name: pickup_date
+        data_tests:
+          - not_null
+      - name: total_amount
+        data_tests:
+          - not_null
+
+  - name: mart_daily_revenue
+    description: "Ringkasan harian jumlah perjalanan, jarak, dan pendapatan per metode pembayaran"
+    columns:
+      - name: pickup_date
+        data_tests:
+          - not_null
+      - name: payment_type_name
+        data_tests:
+          - not_null
+      - name: total_trips
+        data_tests:
+          - not_null

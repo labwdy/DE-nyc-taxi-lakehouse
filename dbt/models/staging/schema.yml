@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_yellow_tripdata
+    description: "Data perjalanan NYC Yellow Taxi yang sudah dibersihkan dan dideduplikasi"
+    columns:
+      - name: trip_id
+        data_tests:
+          - not_null
+          - unique
+      - name: pickup_datetime
+        data_tests:
+          - not_null
+      - name: dropoff_datetime
+        data_tests:
+          - not_null

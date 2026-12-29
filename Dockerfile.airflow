@@ -1,0 +1,9 @@
+FROM apache/airflow:2.10.5
+
+USER airflow
+
+# Virtualenv terpisah agar dependensi dbt-duckdb tidak bentrok dengan Airflow
+RUN python -m venv /home/airflow/pipeline_venv && \
+    /home/airflow/pipeline_venv/bin/pip install --no-cache-dir --upgrade pip && \
+    /home/airflow/pipeline_venv/bin/pip install --no-cache-dir \
+        requests boto3 duckdb python-dotenv dbt-duckdb
